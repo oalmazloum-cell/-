@@ -16,6 +16,9 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:hisabi/features/quick_voice/application/quick_voice_providers.dart';
 
+import 'package:hisabi/features/app_lock/application/app_lock_controller.dart';
+
+import 'fake_app_lock.dart';
 import 'fake_auth_repository.dart';
 import 'fake_quick_voice.dart';
 
@@ -35,6 +38,8 @@ Future<void> pumpApp(
   List<Object> extraOverrides = const [],
   FakeQuickVoiceService? quickVoice,
   FakePermissionsService? permissions,
+  FakeAppLockStore? lockStore,
+  FakeBiometricService? biometric,
 }) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 3;
@@ -59,6 +64,10 @@ Future<void> pumpApp(
         ),
         permissionsServiceProvider.overrideWithValue(
           permissions ?? FakePermissionsService(),
+        ),
+        appLockStoreProvider.overrideWithValue(lockStore ?? FakeAppLockStore()),
+        biometricServiceProvider.overrideWithValue(
+          biometric ?? FakeBiometricService(),
         ),
         ...extraOverrides.cast(),
       ],

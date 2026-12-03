@@ -51,25 +51,27 @@ void main() {
 
     await tester.tap(find.text('التقارير'));
     await tester.pumpAndSettle();
-    expect(find.text('مجموع الديون'), findsNothing);
+    expect(find.text('أكثر الزبائن ديناً'), findsOneWidget);
+    expect(find.text('آخر الحسابات'), findsNothing);
 
     await tester.tap(find.text('الرئيسية'));
     await tester.pumpAndSettle();
-    expect(find.text('مجموع الديون'), findsOneWidget);
+    expect(find.text('آخر الحسابات'), findsOneWidget);
+    expect(find.text('أكثر الزبائن ديناً'), findsNothing);
 
     await tester.tap(find.bySemanticsLabel('تسجيل بالصوت'));
     await tester.pumpAndSettle();
     expect(find.text('التسجيل بالصوت'), findsOneWidget);
   });
 
-  testWidgets('notifications button opens its screen', (tester) async {
+  testWidgets('settings button opens its screen', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.byTooltip('الإشعارات'));
+    await tester.tap(find.byTooltip('الإعدادات'));
     await tester.pumpAndSettle();
     expect(
       find.descendant(
         of: find.byType(AppBar),
-        matching: find.text('الإشعارات'),
+        matching: find.text('الإعدادات'),
       ),
       findsOneWidget,
     );

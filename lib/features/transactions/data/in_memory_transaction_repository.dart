@@ -20,6 +20,14 @@ class InMemoryTransactionRepository implements TransactionRepository {
       );
 
   @override
+  Stream<List<LedgerTransaction>> watchSince(DateTime from) =>
+      _store.watch().map(
+        (all) =>
+            all.where((t) => !t.deleted && !t.createdAt.isBefore(from)).toList()
+              ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+      );
+
+  @override
   Future<List<LedgerTransaction>> listForCustomer(String customerId) async =>
       _store.snapshot.where((t) => t.customerId == customerId).toList();
 

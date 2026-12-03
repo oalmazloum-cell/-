@@ -27,6 +27,13 @@ class FirestoreTransactionRepository implements TransactionRepository {
           .map((s) => _visibleNewestFirst(s.docs.map(transactionFromDoc)));
 
   @override
+  Stream<List<LedgerTransaction>> watchSince(DateTime from) => _paths
+      .transactions
+      .where('createdAt', isGreaterThanOrEqualTo: Timestamp.fromDate(from))
+      .snapshots()
+      .map((s) => _visibleNewestFirst(s.docs.map(transactionFromDoc)));
+
+  @override
   Future<List<LedgerTransaction>> listForCustomer(String customerId) async {
     final snap = await queryCacheFirst(_forCustomer(customerId));
     return [for (final d in snap.docs) transactionFromDoc(d)];

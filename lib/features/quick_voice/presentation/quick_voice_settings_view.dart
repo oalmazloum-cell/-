@@ -8,7 +8,10 @@ import 'widgets/quick_voice_switch.dart';
 
 /// Settings of the lock-screen microphone notification, with battery notes.
 class QuickVoiceSettingsView extends ConsumerStatefulWidget {
-  const QuickVoiceSettingsView({super.key});
+  const QuickVoiceSettingsView({super.key, this.header = const []});
+
+  /// Shown above the notification switch (other settings sections).
+  final List<Widget> header;
 
   @override
   ConsumerState<QuickVoiceSettingsView> createState() =>
@@ -48,6 +51,7 @@ class _QuickVoiceSettingsViewState
     return ListView(
       padding: const EdgeInsets.all(18),
       children: [
+        ...widget.header,
         QuickVoiceSwitch(
           value: settings?.enabled ?? false,
           busy: _busy || settings == null,

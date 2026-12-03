@@ -11,6 +11,10 @@ abstract interface class TransactionRepository {
   /// All of a customer's transactions, including soft-deleted ones.
   Future<List<LedgerTransaction>> listForCustomer(String customerId);
 
+  /// All customers' non-deleted transactions made at or after [from],
+  /// newest first (for reports).
+  Stream<List<LedgerTransaction>> watchSince(DateTime from);
+
   Future<LedgerTransaction?> getById(String id);
 
   /// Saves [tx] and applies it to the customer's totals.

@@ -4,7 +4,7 @@ import '../../../../core/navigation/app_routes.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_logo.dart';
 
-/// Logo, app name and the notifications button.
+/// Logo, app name and the settings button.
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key});
 
@@ -25,9 +25,8 @@ class HomeHeader extends StatelessWidget {
           ),
         ),
         IconButton(
-          tooltip: 'الإشعارات',
-          onPressed: () =>
-              Navigator.of(context).pushNamed(AppRoutes.notifications),
+          tooltip: 'الإعدادات',
+          onPressed: () => Navigator.of(context).pushNamed(AppRoutes.settings),
           style: IconButton.styleFrom(
             backgroundColor: AppColors.surfaceRaised,
             side: const BorderSide(color: AppColors.border),
@@ -35,7 +34,7 @@ class HomeHeader extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppRadii.small),
             ),
           ),
-          icon: const Icon(Icons.notifications_none_rounded),
+          icon: const Icon(Icons.settings_outlined),
         ),
       ],
     );
