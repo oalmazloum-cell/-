@@ -6,6 +6,7 @@ import '../../../core/firebase/firestore_helpers.dart';
 import '../../../core/firebase/firestore_paths.dart';
 import '../../../core/utils/token_generator.dart';
 import '../../public_ledger/data/public_ledger_fields.dart';
+import '../../transactions/domain/ledger_transaction.dart';
 import '../domain/customer.dart';
 import '../domain/customer_input.dart';
 import 'customer_mapper.dart';
@@ -82,6 +83,43 @@ class FirestoreCustomerRepository implements CustomerRepository {
         'customerName': updated.name,
         'updatedAt': Timestamp.fromDate(now),
       }, SetOptions(merge: true));
+    commitInBackground(batch);
+    return updated;
+  }
+
+  @override
+  Future<Customer> changePublicToken(
+    String id, {
+    required List<LedgerTransaction> recent,
+  }) async {
+    final existing = await getById(id);
+    if (existing == null) throw StateError('Customer $id not found');
+    final now = _clock();
+    final updated = existing.copyWith(
+      publicToken: generateToken(publicTokenLength),
+      updatedAt: now,
+    );
+    final visible = recent
+        .where((t) => !t.deleted)
+        .take(publicLedgerMaxTransactions);
+    final ledger =
+        newPublicLedger(
+          ownerUid: _paths.shopId,
+          customerName: existing.name,
+          now: now,
+        )..addAll({
+          'balance': existing.balance,
+          'totalPurchases': existing.totalPurchases,
+          'totalPaid': existing.totalPaid,
+          'transactions': {for (final t in visible) t.id: publicEntry(t)},
+        });
+    final batch = _paths.db.batch()
+      ..set(_paths.publicLedger(updated.publicToken), ledger)
+      ..delete(_paths.publicLedger(existing.publicToken))
+      ..update(_paths.customers.doc(id), {
+        'publicToken': updated.publicToken,
+        'updatedAt': Timestamp.fromDate(now),
+      });
     commitInBackground(batch);
     return updated;
   }

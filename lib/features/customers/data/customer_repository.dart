@@ -1,3 +1,4 @@
+import '../../transactions/domain/ledger_transaction.dart';
 import '../domain/customer.dart';
 import '../domain/customer_input.dart';
 
@@ -15,4 +16,11 @@ abstract interface class CustomerRepository {
 
   /// Updates the editable fields (name, nickname, phone).
   Future<Customer> update(String id, CustomerInput input);
+
+  /// Gives the customer a new public token: the old link stops working and
+  /// a fresh public ledger is built from [recent] (newest first).
+  Future<Customer> changePublicToken(
+    String id, {
+    required List<LedgerTransaction> recent,
+  });
 }

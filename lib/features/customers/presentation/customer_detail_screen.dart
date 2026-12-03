@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money_format.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../public_ledger/presentation/customer_link_card.dart';
 import '../../transactions/application/ledger_service.dart';
 import '../../transactions/application/transaction_providers.dart';
 import '../../transactions/domain/ledger_transaction.dart';
@@ -68,6 +69,8 @@ class CustomerDetailScreen extends ConsumerWidget {
                 ? () => _settle(context, ref, customer)
                 : null,
           ),
+          const SizedBox(height: 16),
+          CustomerLinkCard(customer: customer),
           const SizedBox(height: 22),
           Text('سجل العمليات', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 10),

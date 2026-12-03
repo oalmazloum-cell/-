@@ -1,0 +1,8 @@
+{
+  "name": "hisabi-customer-web-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test ledger.test.mjs"
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#07060B" />
+    <title>كشف حساب</title>
+    <link rel="preload" href="/fonts/Cairo-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div class="logo" aria-hidden="true">ح</div>
+        <div class="top-text">
+          <div id="shop-name" class="shop">محلات السلام</div>
+          <div class="sub">كشف حساب · للقراءة فقط</div>
+        </div>
+        <button id="refresh" class="icon-btn" type="button" aria-label="تحديث">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+        </button>
+      </header>
+
+      <section id="loading" class="state">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>جاري تحميل حسابك…</p>
+      </section>
+
+      <section id="message" class="state" hidden>
+        <h1 id="message-title"></h1>
+        <p id="message-text"></p>
+        <button id="retry" class="btn" type="button" hidden>حاول مرة أخرى</button>
+      </section>
+
+      <section id="ledger" hidden>
+        <div class="card">
+          <div id="customer-name" class="customer"></div>
+          <div id="balance-label" class="label">المتبقي عليك</div>
+          <div id="balance" class="balance" dir="ltr"></div>
+          <div class="totals">
+            <div>
+              <div class="label">مجموع المشتريات</div>
+              <div id="total-purchases" class="total" dir="ltr"></div>
+            </div>
+            <div>
+              <div class="label">مجموع المدفوع</div>
+              <div id="total-paid" class="total" dir="ltr"></div>
+            </div>
+          </div>
+        </div>
+        <p id="updated-at" class="updated"></p>
+
+        <h2>العمليات</h2>
+        <ul id="transactions" class="list"></ul>
+        <p id="empty" class="empty" hidden>لا توجد عمليات بعد.</p>
+      </section>
+
+      <footer>هذه الصفحة للقراءة فقط. لأي استفسار تواصل مع المحل.</footer>
+    </main>
+  </body>
+</html>

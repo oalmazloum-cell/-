@@ -1,0 +1,99 @@
+@font-face { font-family: 'Cairo'; src: url('/fonts/Cairo-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Cairo'; src: url('/fonts/Cairo-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Cairo'; src: url('/fonts/Cairo-Black.ttf') format('truetype'); font-weight: 900; font-display: swap; }
+/* Cairo has no ₪ glyph: it comes from this small font. */
+@font-face { font-family: 'ShekelSign'; src: url('/fonts/ShekelSign-Bold.ttf') format('truetype'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'ShekelSign'; src: url('/fonts/ShekelSign-Black.ttf') format('truetype'); font-weight: 800 900; font-display: swap; }
+
+:root {
+  --bg: #07060b;
+  --card: #14121c;
+  --raised: #16141f;
+  --border: #2c2940;
+  --text: #ffffff;
+  --muted: #a9a6b8;
+  --green: #00e38c;
+  --red: #ff2d55;
+  --orange: #ff5a1f;
+  --purple: #8b3dff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', 'ShekelSign', system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+main { max-width: 560px; margin: 0 auto; padding: 18px 18px 40px; }
+
+.top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.logo {
+  width: 48px; height: 48px; border-radius: 18px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, #00e38c, #2f5bff);
+  font-weight: 900; font-size: 24px;
+}
+.top-text { flex: 1; min-width: 0; }
+.shop { font-weight: 900; font-size: 20px; line-height: 1.3; }
+.sub { color: var(--muted); font-size: 13px; }
+
+.icon-btn {
+  width: 48px; height: 48px; border-radius: 18px;
+  background: var(--raised); border: 1px solid var(--border); color: var(--text);
+  display: grid; place-items: center; cursor: pointer;
+}
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.card {
+  border-radius: 26px; padding: 22px;
+  background: linear-gradient(135deg, #ff2d55, #ff5a1f 55%, #8b3dff);
+  box-shadow: 0 12px 40px rgba(255, 45, 85, 0.25);
+}
+.customer { font-weight: 900; font-size: 22px; margin-bottom: 10px; }
+.label { font-size: 13px; font-weight: 700; opacity: 0.85; }
+.balance { font-weight: 900; font-size: 44px; line-height: 1.2; text-align: right; margin: 2px 0 16px; }
+.totals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.totals > div { background: rgba(7, 6, 11, 0.22); border-radius: 18px; padding: 12px 14px; }
+.total { font-weight: 900; font-size: 18px; text-align: right; }
+
+.updated { color: var(--muted); font-size: 12px; margin: 10px 4px 0; }
+
+h2 { font-size: 20px; font-weight: 900; margin: 26px 0 12px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tx {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 14px;
+}
+.tx-icon { width: 44px; height: 44px; flex: none; border-radius: 16px; display: grid; place-items: center; }
+.tx.debt .tx-icon { background: rgba(255, 45, 85, 0.14); color: var(--red); }
+.tx.payment .tx-icon { background: rgba(0, 227, 140, 0.14); color: var(--green); }
+.tx-body { flex: 1; min-width: 0; }
+.tx-title { font-weight: 700; font-size: 16px; }
+.tx-details { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.tx-date { color: var(--muted); font-size: 12px; }
+.tx-amount { font-weight: 900; font-size: 17px; white-space: nowrap; }
+.tx.debt .tx-amount { color: var(--red); }
+.tx.payment .tx-amount { color: var(--green); }
+
+.state { text-align: center; padding: 60px 10px; }
+.state h1 { font-size: 22px; font-weight: 900; margin: 0 0 8px; }
+.state p { color: var(--muted); line-height: 1.7; margin: 0 0 18px; }
+.btn {
+  min-height: 52px; padding: 0 28px; border-radius: 22px; border: 0;
+  background: var(--orange); color: var(--text);
+  font: inherit; font-weight: 900; font-size: 16px; cursor: pointer;
+}
+.spinner {
+  width: 40px; height: 40px; margin: 0 auto 14px; border-radius: 50%;
+  border: 4px solid var(--border); border-top-color: var(--orange);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty { color: var(--muted); text-align: center; }
+footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
+[hidden] { display: none !important; }

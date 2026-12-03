@@ -3,6 +3,7 @@ import '../../../core/data/in_memory_collection.dart';
 import '../../../core/errors/validation_exception.dart';
 import '../../../core/utils/token_generator.dart';
 import '../../transactions/domain/account_totals.dart';
+import '../../transactions/domain/ledger_transaction.dart';
 import '../domain/customer.dart';
 import '../domain/customer_input.dart';
 import 'customer_repository.dart';
@@ -51,6 +52,21 @@ class InMemoryCustomerRepository implements CustomerRepository {
       name: data.name,
       nickname: data.nickname,
       phone: data.phone,
+      updatedAt: _clock(),
+    );
+    _store.put(updated);
+    return updated;
+  }
+
+  @override
+  Future<Customer> changePublicToken(
+    String id, {
+    required List<LedgerTransaction> recent,
+  }) async {
+    final existing = _store.get(id);
+    if (existing == null) throw StateError('Customer $id not found');
+    final updated = existing.copyWith(
+      publicToken: generateToken(publicTokenLength),
       updatedAt: _clock(),
     );
     _store.put(updated);

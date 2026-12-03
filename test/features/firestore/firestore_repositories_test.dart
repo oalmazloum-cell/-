@@ -57,6 +57,51 @@ void main() {
       expect(pub.containsKey('nickname'), isFalse);
     });
 
+    test('changing the link moves the public ledger to a new token', () async {
+      final c = await customers.add(const CustomerInput(name: 'أحمد'));
+      await ledger.addDebt(
+        customerId: c.id,
+        lines: const [
+          TxLine(itemName: 'خبز', quantity: 2, unit: 'ربطة', price: 5),
+        ],
+      );
+      final payment = await ledger.addPayment(customerId: c.id, amount: 4);
+      final deleted = await ledger.addPayment(customerId: c.id, amount: 1);
+      await ledger.deleteTransaction(deleted.id);
+      await pumpEventQueue();
+
+      final before = await publicLedgerOf(c.id);
+      final changed = await customers.changePublicToken(
+        c.id,
+        recent: await transactions.listForCustomer(c.id),
+      );
+      await pumpEventQueue();
+
+      expect(changed.publicToken, isNot(c.publicToken));
+      expect(changed.publicToken.length, 40);
+      final old = await db.collection('publicLedgers').doc(c.publicToken).get();
+      expect(old.exists, isFalse, reason: 'old link must stop working');
+
+      final stored = (await customers.getById(c.id))!;
+      expect(stored.publicToken, changed.publicToken);
+      final now = await publicLedgerOf(c.id);
+      expect(now['balance'], before['balance']);
+      expect(now['balance'], 6);
+      expect(now['totalPurchases'], 10);
+      expect(now['totalPaid'], 4);
+      expect(now['customerName'], 'أحمد');
+      expect(now['ownerUid'], 'owner-uid');
+      final txs = now['transactions'] as Map;
+      expect(txs, hasLength(2));
+      expect(txs.containsKey(payment.id), isTrue);
+      expect(txs.containsKey(deleted.id), isFalse);
+
+      // New transactions go to the new link.
+      await ledger.addPayment(customerId: c.id, amount: 2);
+      await pumpEventQueue();
+      expect((await publicLedgerOf(c.id))['balance'], 4);
+    });
+
     test('renaming updates the public ledger name', () async {
       final c = await customers.add(const CustomerInput(name: 'خالد'));
       await pumpEventQueue();
