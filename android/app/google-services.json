@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "617369435515",
+    "project_id": "hisabi-alsalam",
+    "storage_bucket": "hisabi-alsalam.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:617369435515:android:5da3ffd52a653f228451de",
+        "android_client_info": {
+          "package_name": "com.alsalam.hisabi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB6dqBoFLlgbIgGtPhc2T_991R4U_ChL-M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
