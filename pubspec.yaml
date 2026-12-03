@@ -74,6 +74,15 @@ flutter:
           weight: 800
         - asset: assets/fonts/Cairo-Black.ttf
           weight: 900
+    # Only the ₪ glyph (subset of Roboto), because Cairo lacks it.
+    - family: ShekelSign
+      fonts:
+        - asset: assets/fonts/ShekelSign-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/ShekelSign-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/ShekelSign-Black.ttf
+          weight: 900
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -64,6 +64,9 @@ const double kMinTapSize = 48;
 abstract final class AppTheme {
   static const fontFamily = 'Cairo';
 
+  /// Cairo has no ₪ glyph, so it comes from this bundled fallback font.
+  static const fontFallback = ['ShekelSign'];
+
   static ThemeData dark() {
     const scheme = ColorScheme.dark(
       primary: AppColors.green,
@@ -102,10 +105,12 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFallback,
       colorScheme: scheme,
       scaffoldBackgroundColor: AppColors.background,
       textTheme: textTheme.apply(
         fontFamily: fontFamily,
+        fontFamilyFallback: fontFallback,
         bodyColor: AppColors.textPrimary,
         displayColor: AppColors.textPrimary,
       ),
