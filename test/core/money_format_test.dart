@@ -17,4 +17,9 @@ void main() {
   test('handles negative amounts', () {
     expect(formatMoney(-30), '-30 ₪');
   });
+
+  test('rounds floating-point noise', () {
+    expect(formatMoney(36.9999999), '37 ₪');
+    expect(formatMoney(0.1 + 0.2), '0.3 ₪');
+  });
 }

@@ -1,39 +1,52 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hisabi/app.dart';
+import 'package:hisabi/features/auth/application/auth_providers.dart';
+import 'package:hisabi/features/auth/data/auth_repository.dart';
 import 'package:hisabi/features/customers/application/customer_providers.dart';
-import 'package:hisabi/features/customers/data/customer_repository.dart';
 import 'package:hisabi/features/customers/data/in_memory_customer_repository.dart';
 import 'package:hisabi/features/items/application/item_providers.dart';
 import 'package:hisabi/features/items/data/in_memory_item_repository.dart';
 import 'package:hisabi/features/items/data/item_repository.dart';
+import 'package:hisabi/features/shop/application/shop_providers.dart';
+import 'package:hisabi/features/shop/data/shop_repository.dart';
 import 'package:hisabi/features/transactions/application/transaction_providers.dart';
 import 'package:hisabi/features/transactions/data/in_memory_transaction_repository.dart';
-import 'package:hisabi/features/transactions/data/transaction_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Pumps the whole app on a phone-sized screen with empty repositories
-/// (unless given).
+import 'fake_auth_repository.dart';
+
+class _NoopShopRepository implements ShopRepository {
+  @override
+  Future<void> ensureShop() async {}
+}
+
+/// Pumps the whole app on a phone-sized screen, signed in, with empty
+/// in-memory repositories (unless given).
 Future<void> pumpApp(
   WidgetTester tester, {
-  CustomerRepository? customers,
+  InMemoryCustomerRepository? customers,
   ItemRepository? items,
-  TransactionRepository? transactions,
+  InMemoryTransactionRepository? transactions,
+  AuthRepository? auth,
 }) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
+  final customerRepo = customers ?? InMemoryCustomerRepository();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        customerRepositoryProvider.overrideWith(
-          (ref) => customers ?? InMemoryCustomerRepository(),
+        authRepositoryProvider.overrideWith(
+          (ref) => auth ?? FakeAuthRepository(signedInUid: 'owner'),
         ),
+        shopRepositoryProvider.overrideWith((ref) => _NoopShopRepository()),
+        customerRepositoryProvider.overrideWith((ref) => customerRepo),
         itemRepositoryProvider.overrideWith(
           (ref) => items ?? InMemoryItemRepository(),
         ),
         transactionRepositoryProvider.overrideWith(
-          (ref) => transactions ?? InMemoryTransactionRepository(),
+          (ref) => transactions ?? InMemoryTransactionRepository(customerRepo),
         ),
       ],
       child: const HisabiApp(),

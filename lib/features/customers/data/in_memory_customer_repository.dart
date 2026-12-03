@@ -7,7 +7,7 @@ import '../domain/customer.dart';
 import '../domain/customer_input.dart';
 import 'customer_repository.dart';
 
-/// Temporary in-memory [CustomerRepository] (data is lost on restart).
+/// In-memory [CustomerRepository] used by tests.
 class InMemoryCustomerRepository implements CustomerRepository {
   InMemoryCustomerRepository({this._clock = systemClock});
 
@@ -57,7 +57,7 @@ class InMemoryCustomerRepository implements CustomerRepository {
     return updated;
   }
 
-  @override
+  /// Stores totals recomputed from the customer's transactions.
   Future<Customer> setTotals(String id, AccountTotals totals) async {
     final existing = _store.get(id);
     if (existing == null) throw StateError('Customer $id not found');

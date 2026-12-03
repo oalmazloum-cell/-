@@ -8,7 +8,7 @@ import 'package:hisabi/features/transactions/data/in_memory_transaction_reposito
 class LedgerFixture {
   final customers = InMemoryCustomerRepository();
   final items = InMemoryItemRepository();
-  final transactions = InMemoryTransactionRepository();
+  late final transactions = InMemoryTransactionRepository(customers);
   late final ledger = LedgerService(
     customers: customers,
     transactions: transactions,

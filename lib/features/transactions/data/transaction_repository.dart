@@ -2,8 +2,8 @@ import '../domain/ledger_transaction.dart';
 
 /// Storage-agnostic access to debts and payments.
 ///
-/// The in-memory implementation is temporary; Firestore replaces it in
-/// phase 4 without changing any screen.
+/// Writes also update the customer's totals (and the customer's public
+/// page) in the same step, so balances never drift from the history.
 abstract interface class TransactionRepository {
   /// A customer's transactions that are not deleted, newest first.
   Stream<List<LedgerTransaction>> watchForCustomer(String customerId);
@@ -13,8 +13,10 @@ abstract interface class TransactionRepository {
 
   Future<LedgerTransaction?> getById(String id);
 
-  Future<void> add(LedgerTransaction tx);
+  /// Saves [tx] and applies it to the customer's totals.
+  Future<void> record(LedgerTransaction tx);
 
-  /// Soft delete: marks the transaction as deleted at [at].
+  /// Soft delete: marks the transaction deleted at [at] and reverses its
+  /// effect on the customer's totals. The record is never removed.
   Future<void> markDeleted(String id, DateTime at);
 }

@@ -1,14 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/firebase/firebase_providers.dart';
 import '../../customers/application/customer_providers.dart';
-import '../data/in_memory_transaction_repository.dart';
+import '../data/firestore_transaction_repository.dart';
 import '../data/transaction_repository.dart';
 import '../domain/ledger_transaction.dart';
 import 'ledger_service.dart';
 
-/// The active transaction repository (in-memory until phase 4).
+/// Transactions stored in Firestore (works offline).
 final transactionRepositoryProvider = Provider<TransactionRepository>(
-  (ref) => InMemoryTransactionRepository(),
+  (ref) => FirestoreTransactionRepository(ref.watch(firestorePathsProvider)),
 );
 
 /// Records debts/payments and keeps customer totals in sync.

@@ -1,7 +1,9 @@
 /// Formats an amount in shekels, e.g. `1,250 ₪` or `12.5 ₪`.
 String formatMoney(num amount) {
-  final isNegative = amount < 0;
-  final abs = amount.abs();
+  // Round to agorot first so values like 36.9999999 show as 37.
+  final rounded = (amount * 100).round() / 100;
+  final isNegative = rounded < 0;
+  final abs = rounded.abs();
   final hasFraction = abs != abs.roundToDouble();
   final whole = abs.truncate().toString();
   final grouped = whole.replaceAllMapped(

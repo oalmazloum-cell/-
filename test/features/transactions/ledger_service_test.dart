@@ -14,7 +14,7 @@ void main() {
 
   setUp(() async {
     customers = InMemoryCustomerRepository();
-    transactions = InMemoryTransactionRepository();
+    transactions = InMemoryTransactionRepository(customers);
     ledger = LedgerService(customers: customers, transactions: transactions);
     id = (await customers.add(const CustomerInput(name: 'أحمد'))).id;
   });

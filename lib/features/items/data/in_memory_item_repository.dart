@@ -5,7 +5,7 @@ import '../domain/item_validation.dart';
 import '../domain/shop_item.dart';
 import 'item_repository.dart';
 
-/// Temporary in-memory [ItemRepository] (data is lost on restart).
+/// In-memory [ItemRepository] used by tests.
 class InMemoryItemRepository implements ItemRepository {
   final _store = InMemoryCollection<ShopItem>((i) => i.id);
 

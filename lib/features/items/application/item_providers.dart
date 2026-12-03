@@ -1,13 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/in_memory_item_repository.dart';
+import '../../../core/firebase/firebase_providers.dart';
+import '../data/firestore_item_repository.dart';
 import '../data/item_repository.dart';
 import '../domain/shop_item.dart';
 import 'item_search.dart';
 
-/// The active item repository (in-memory until phase 4).
+/// Items stored in Firestore (works offline).
 final itemRepositoryProvider = Provider<ItemRepository>(
-  (ref) => InMemoryItemRepository(),
+  (ref) => FirestoreItemRepository(ref.watch(firestorePathsProvider)),
 );
 
 /// All items sorted by name.

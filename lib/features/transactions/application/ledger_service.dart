@@ -4,13 +4,10 @@ import '../../../core/utils/money_format.dart';
 import '../../../core/utils/token_generator.dart';
 import '../../customers/data/customer_repository.dart';
 import '../data/transaction_repository.dart';
-import '../domain/account_totals.dart';
 import '../domain/ledger_transaction.dart';
 
-/// Records debts and payments and keeps each customer's totals in sync.
-///
-/// Totals are always recomputed from the customer's transactions, so they
-/// can never drift from the history.
+/// Records debts and payments. The repository keeps each customer's
+/// totals in sync with every write.
 class LedgerService {
   LedgerService({
     required this._customers,
@@ -86,7 +83,6 @@ class LedgerService {
     final tx = await _transactions.getById(transactionId);
     if (tx == null || tx.deleted) return;
     await _transactions.markDeleted(transactionId, _clock());
-    await _recompute(tx.customerId);
   }
 
   Future<LedgerTransaction> _record({
@@ -114,16 +110,8 @@ class LedgerService {
       source: source,
       createdAt: createdAt ?? _clock(),
     );
-    await _transactions.add(tx);
-    await _recompute(customerId);
+    await _transactions.record(tx);
     return tx;
-  }
-
-  Future<AccountTotals> _recompute(String customerId) async {
-    final all = await _transactions.listForCustomer(customerId);
-    final totals = computeTotals(all);
-    await _customers.setTotals(customerId, totals);
-    return totals;
   }
 }
 

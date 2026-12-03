@@ -1,13 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/customer_repository.dart';
-import '../data/in_memory_customer_repository.dart';
+import '../../../core/firebase/firebase_providers.dart';
+import '../data/firestore_customer_repository.dart';
 import '../domain/customer.dart';
 import 'customer_search.dart';
 
-/// The active customer repository (in-memory until phase 4).
+/// Customers stored in Firestore (works offline).
 final customerRepositoryProvider = Provider<CustomerRepository>(
-  (ref) => InMemoryCustomerRepository(),
+  (ref) => FirestoreCustomerRepository(ref.watch(firestorePathsProvider)),
 );
 
 /// All customers, most recently updated first.

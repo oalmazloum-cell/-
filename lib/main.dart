@@ -1,24 +1,21 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
-import 'core/data/demo_seed.dart';
-import 'features/customers/application/customer_providers.dart';
-import 'features/items/application/item_providers.dart';
-import 'features/transactions/application/transaction_providers.dart';
+import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final container = ProviderContainer();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  // Temporary demo data for the in-memory storage (removed in phase 4).
-  await seedDemoData(
-    customers: container.read(customerRepositoryProvider),
-    items: container.read(itemRepositoryProvider),
-    ledger: container.read(ledgerServiceProvider),
+  // Keep everything on the device so the app works fully offline and
+  // syncs when the internet comes back.
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+    cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
   );
 
-  runApp(
-    UncontrolledProviderScope(container: container, child: const HisabiApp()),
-  );
+  runApp(const ProviderScope(child: HisabiApp()));
 }

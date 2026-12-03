@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/navigation/app_routes.dart';
 import 'core/theme/app_theme.dart';
-import 'features/shell/presentation/main_shell.dart';
+import 'features/auth/presentation/auth_gate.dart';
 
 /// Root widget: Arabic locale, forced RTL, dark brand theme.
 class HisabiApp extends StatelessWidget {
@@ -20,7 +20,7 @@ class HisabiApp extends StatelessWidget {
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (context, child) =>
           Directionality(textDirection: TextDirection.rtl, child: child!),
-      home: const MainShell(),
+      home: const AuthGate(),
       routes: AppRoutes.table,
     );
   }
