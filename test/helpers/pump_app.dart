@@ -14,7 +14,10 @@ import 'package:hisabi/features/transactions/application/transaction_providers.d
 import 'package:hisabi/features/transactions/data/in_memory_transaction_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:hisabi/features/quick_voice/application/quick_voice_providers.dart';
+
 import 'fake_auth_repository.dart';
+import 'fake_quick_voice.dart';
 
 class _NoopShopRepository implements ShopRepository {
   @override
@@ -30,6 +33,8 @@ Future<void> pumpApp(
   InMemoryTransactionRepository? transactions,
   AuthRepository? auth,
   List<Object> extraOverrides = const [],
+  FakeQuickVoiceService? quickVoice,
+  FakePermissionsService? permissions,
 }) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 3;
@@ -48,6 +53,12 @@ Future<void> pumpApp(
         ),
         transactionRepositoryProvider.overrideWith(
           (ref) => transactions ?? InMemoryTransactionRepository(customerRepo),
+        ),
+        quickVoiceServiceProvider.overrideWithValue(
+          quickVoice ?? FakeQuickVoiceService(),
+        ),
+        permissionsServiceProvider.overrideWithValue(
+          permissions ?? FakePermissionsService(),
         ),
         ...extraOverrides.cast(),
       ],

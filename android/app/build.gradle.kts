@@ -47,3 +47,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // NotificationCompat for the quick-voice notification.
+    implementation("androidx.core:core-ktx:1.13.1")
+}

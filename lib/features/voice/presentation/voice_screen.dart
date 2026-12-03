@@ -12,7 +12,22 @@ import 'widgets/voice_message_view.dart';
 /// Voice command: records, shows "هذا ما فهمته", and saves only after
 /// "حفظ" or a spoken "نعم".
 class VoiceScreen extends ConsumerStatefulWidget {
-  const VoiceScreen({super.key});
+  const VoiceScreen({
+    super.key,
+    this.lockMode = false,
+    this.onClose,
+    this.banner,
+  });
+
+  /// Record-only mode (over the lock screen): no manual editing, no
+  /// customer list, and closing ends the screen via [onClose].
+  final bool lockMode;
+
+  /// How to leave the screen; defaults to popping the route.
+  final VoidCallback? onClose;
+
+  /// Shown above the content, e.g. "الجوال مقفل · تسجيل فقط".
+  final Widget? banner;
 
   @override
   ConsumerState<VoiceScreen> createState() => _VoiceScreenState();
@@ -27,10 +42,17 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
     );
   }
 
+  void _close() =>
+      widget.onClose != null ? widget.onClose!() : Navigator.of(context).pop();
+
   @override
   Widget build(BuildContext context) {
     ref.listen(voiceControllerProvider.select((s) => s.stage), (_, stage) {
       if (stage == VoiceStage.cancelled) {
+        if (widget.onClose != null) {
+          widget.onClose!();
+          return;
+        }
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('تم الإلغاء، لم يُحفظ شيء')),
         );
@@ -55,8 +77,8 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
           message: state.message ?? '',
           primaryLabel: 'إعادة التسجيل',
           onPrimary: controller.start,
-          secondaryLabel: 'رجوع',
-          onSecondary: () => Navigator.of(context).pop(),
+          secondaryLabel: widget.lockMode ? 'إغلاق' : 'رجوع',
+          onSecondary: _close,
         );
       case VoiceStage.saved:
         body = VoiceMessageView(
@@ -65,15 +87,16 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
           message: state.message ?? '',
           primaryLabel: 'تسجيل جديد',
           onPrimary: controller.start,
-          secondaryLabel: 'رجوع',
-          onSecondary: () => Navigator.of(context).pop(),
+          secondaryLabel: widget.lockMode ? 'إغلاق' : 'رجوع',
+          onSecondary: _close,
         );
       case VoiceStage.confirming || VoiceStage.saving || VoiceStage.cancelled:
-        body = VoiceConfirmView(state: state);
+        body = VoiceConfirmView(state: state, lockMode: widget.lockMode);
         bottom = VoiceActionsBar(
           canSave: state.draft?.isComplete ?? false,
           busy: state.stage != VoiceStage.confirming,
           editing: state.editing,
+          canEdit: !widget.lockMode,
           onSave: controller.save,
           onEdit: controller.edit,
           onRetry: controller.start,
@@ -81,9 +104,27 @@ class _VoiceScreenState extends ConsumerState<VoiceScreen> {
         );
     }
 
+    final banner = widget.banner;
     return Scaffold(
-      appBar: AppBar(title: const Text('التسجيل بالصوت')),
-      body: body,
+      appBar: AppBar(
+        title: Text(widget.lockMode ? 'تسجيل سريع' : 'التسجيل بالصوت'),
+        automaticallyImplyLeading: !widget.lockMode,
+        leading: widget.lockMode
+            ? IconButton(
+                tooltip: 'إغلاق',
+                onPressed: _close,
+                icon: const Icon(Icons.close_rounded),
+              )
+            : null,
+      ),
+      body: banner == null
+          ? body
+          : Column(
+              children: [
+                banner,
+                Expanded(child: body),
+              ],
+            ),
       bottomNavigationBar: bottom,
     );
   }

@@ -9,6 +9,7 @@ class VoiceActionsBar extends StatelessWidget {
     required this.canSave,
     required this.busy,
     required this.editing,
+    this.canEdit = true,
     required this.onSave,
     required this.onEdit,
     required this.onRetry,
@@ -18,6 +19,9 @@ class VoiceActionsBar extends StatelessWidget {
   final bool canSave;
   final bool busy;
   final bool editing;
+
+  /// False in record-only mode: the "تعديل" button is hidden.
+  final bool canEdit;
   final VoidCallback onSave;
   final VoidCallback onEdit;
   final VoidCallback onRetry;
@@ -41,7 +45,7 @@ class VoiceActionsBar extends StatelessWidget {
           const SizedBox(height: 8),
           Row(
             children: [
-              if (!editing) ...[
+              if (canEdit && !editing) ...[
                 Expanded(
                   child: _secondary(
                     'تعديل',

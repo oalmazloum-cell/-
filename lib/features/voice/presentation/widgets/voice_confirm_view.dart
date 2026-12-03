@@ -18,9 +18,16 @@ import 'voice_summary_tiles.dart';
 
 /// "هذا ما فهمته": the understood command, read-only or editable.
 class VoiceConfirmView extends ConsumerStatefulWidget {
-  const VoiceConfirmView({super.key, required this.state});
+  const VoiceConfirmView({
+    super.key,
+    required this.state,
+    this.lockMode = false,
+  });
 
   final VoiceState state;
+
+  /// Record-only mode: the customer list is not shown.
+  final bool lockMode;
 
   @override
   ConsumerState<VoiceConfirmView> createState() => _VoiceConfirmViewState();
@@ -81,7 +88,13 @@ class _VoiceConfirmViewState extends ConsumerState<VoiceConfirmView> {
             onSelected: controller.setCustomer,
           ),
           const SizedBox(height: 10),
-        ] else if (editing || draft.customer == null)
+        ] else if (draft.customer == null && widget.lockMode)
+          const VoiceNote(
+            text:
+                'لم أعرف الزبون. أعد التسجيل وقل اسمه بوضوح، '
+                'أو افتح التطبيق لتسجيلها.',
+          )
+        else if (editing || draft.customer == null)
           LabeledField(
             label: 'الزبون',
             child: CustomerSelector(
@@ -118,7 +131,8 @@ class _VoiceConfirmViewState extends ConsumerState<VoiceConfirmView> {
         else
           _AmountBox(draft: draft),
         const SizedBox(height: 12),
-        for (final m in draft.missing) VoiceNote(text: 'ناقص: $m'),
+        for (final m in draft.missing)
+          if (!(widget.lockMode && m == 'الزبون')) VoiceNote(text: 'ناقص: $m'),
         if (draft.hasUnpricedLines && !draft.isAmountStated)
           const VoiceNote(
             text: 'بعض الأصناف قيلت بوحدة غير وحدة بيعها، اكتب المبلغ.',
