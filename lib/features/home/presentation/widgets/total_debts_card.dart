@@ -1,9 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/demo/demo_providers.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/arabic_plural.dart';
 import '../../../../core/utils/money_format.dart';
+import '../../../customers/application/customer_providers.dart';
 
 /// Gradient card showing the sum of all outstanding debts.
 class TotalDebtsCard extends ConsumerWidget {
@@ -12,7 +13,7 @@ class TotalDebtsCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final total = ref.watch(totalDebtsProvider);
-    final count = ref.watch(recentAccountsProvider).length;
+    final count = ref.watch(indebtedCountProvider);
     const onCard = AppColors.background;
 
     return Container(
@@ -62,7 +63,7 @@ class TotalDebtsCard extends ConsumerWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'على $count زبائن',
+            indebtedCustomersLabel(count),
             style: TextStyle(
               color: onCard.withValues(alpha: 0.75),
               fontSize: 13,

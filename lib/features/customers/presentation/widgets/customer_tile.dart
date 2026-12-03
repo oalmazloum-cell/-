@@ -1,23 +1,26 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../demo/demo_data.dart';
-import '../theme/app_theme.dart';
-import '../utils/money_format.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/date_format.dart';
+import '../../../../core/utils/money_format.dart';
+import '../../domain/customer.dart';
 
-/// One row in an accounts list: avatar, name, last activity and balance.
-class AccountTile extends StatelessWidget {
-  const AccountTile({super.key, required this.account, this.onTap});
+/// One customer row: avatar, name, nickname/last update and balance.
+class CustomerTile extends StatelessWidget {
+  const CustomerTile({super.key, required this.customer, this.onTap});
 
-  final DemoAccount account;
+  final Customer customer;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final accent = account.isDebt ? AppColors.red : AppColors.green;
-    final subtitle = account.nickname.isEmpty
-        ? account.lastActivity
-        : '${account.nickname} · ${account.lastActivity}';
+    final owes = customer.balance > 0;
+    final accent = owes ? AppColors.red : AppColors.green;
+    final updated = formatRelative(customer.updatedAt);
+    final subtitle = customer.nickname.isEmpty
+        ? updated
+        : '${customer.nickname} · $updated';
 
     return Material(
       color: AppColors.card,
@@ -34,14 +37,14 @@ class AccountTile extends StatelessWidget {
           ),
           child: Row(
             children: [
-              _Avatar(letter: account.name.characters.first, color: accent),
+              _Avatar(letter: customer.name.characters.first, color: accent),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      account.name,
+                      customer.name,
                       style: textTheme.titleMedium,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -58,9 +61,9 @@ class AccountTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    formatMoney(account.balance),
+                    formatMoney(customer.balance),
                     style: textTheme.titleMedium?.copyWith(
-                      color: AppColors.red,
+                      color: accent,
                       fontWeight: FontWeight.w900,
                     ),
                   ),

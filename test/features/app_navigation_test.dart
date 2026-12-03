@@ -1,15 +1,7 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hisabi/app.dart';
 import 'package:material_ui/material_ui.dart';
 
-Future<void> pumpApp(WidgetTester tester) async {
-  tester.view.physicalSize = const Size(1080, 2400);
-  tester.view.devicePixelRatio = 3;
-  addTearDown(tester.view.reset);
-  await tester.pumpWidget(const ProviderScope(child: HisabiApp()));
-  await tester.pumpAndSettle();
-}
+import '../helpers/pump_app.dart';
 
 void main() {
   testWidgets('home screen shows main sections in RTL', (tester) async {

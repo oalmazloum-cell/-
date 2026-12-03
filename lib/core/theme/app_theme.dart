@@ -169,6 +169,17 @@ abstract final class AppTheme {
           borderSide: const BorderSide(color: AppColors.green, width: 1.5),
         ),
       ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        elevation: 2,
+        extendedTextStyle: const TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 16,
+          fontWeight: FontWeight.w800,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.medium),
+        ),
+      ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.surfaceRaised,
         contentTextStyle: const TextStyle(
