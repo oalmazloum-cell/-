@@ -29,6 +29,7 @@ Future<void> pumpApp(
   ItemRepository? items,
   InMemoryTransactionRepository? transactions,
   AuthRepository? auth,
+  List<Object> extraOverrides = const [],
 }) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 3;
@@ -48,6 +49,7 @@ Future<void> pumpApp(
         transactionRepositoryProvider.overrideWith(
           (ref) => transactions ?? InMemoryTransactionRepository(customerRepo),
         ),
+        ...extraOverrides.cast(),
       ],
       child: const HisabiApp(),
     ),
