@@ -2,6 +2,7 @@ import '../../../core/data/clock.dart';
 import '../../../core/data/in_memory_collection.dart';
 import '../../../core/errors/validation_exception.dart';
 import '../../../core/utils/token_generator.dart';
+import '../../transactions/domain/account_totals.dart';
 import '../domain/customer.dart';
 import '../domain/customer_input.dart';
 import 'customer_repository.dart';
@@ -50,6 +51,20 @@ class InMemoryCustomerRepository implements CustomerRepository {
       name: data.name,
       nickname: data.nickname,
       phone: data.phone,
+      updatedAt: _clock(),
+    );
+    _store.put(updated);
+    return updated;
+  }
+
+  @override
+  Future<Customer> setTotals(String id, AccountTotals totals) async {
+    final existing = _store.get(id);
+    if (existing == null) throw StateError('Customer $id not found');
+    final updated = existing.copyWith(
+      balance: totals.balance,
+      totalPurchases: totals.totalPurchases,
+      totalPaid: totals.totalPaid,
       updatedAt: _clock(),
     );
     _store.put(updated);

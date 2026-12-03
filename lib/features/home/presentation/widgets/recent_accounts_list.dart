@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/navigation/app_routes.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../customers/application/customer_providers.dart';
-import '../../../customers/presentation/customer_form_screen.dart';
 import '../../../customers/presentation/widgets/customer_tile.dart';
 
 /// "آخر الحسابات" section: the most recently updated customers.
@@ -52,11 +51,8 @@ class RecentAccountsList extends ConsumerWidget {
         for (final customer in recent) ...[
           CustomerTile(
             customer: customer,
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => CustomerFormScreen(customer: customer),
-              ),
-            ),
+            onTap: () => Navigator.of(context)
+                .pushNamed(AppRoutes.customerDetail, arguments: customer.id),
           ),
           const SizedBox(height: 10),
         ],

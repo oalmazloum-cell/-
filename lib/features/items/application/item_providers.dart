@@ -1,17 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/data/demo_seed.dart';
 import '../data/in_memory_item_repository.dart';
 import '../data/item_repository.dart';
 import '../domain/shop_item.dart';
 import 'item_search.dart';
 
 /// The active item repository (in-memory until phase 4).
-final itemRepositoryProvider = Provider<ItemRepository>((ref) {
-  final repo = InMemoryItemRepository();
-  seedDemoItems(repo);
-  return repo;
-});
+final itemRepositoryProvider = Provider<ItemRepository>(
+  (ref) => InMemoryItemRepository(),
+);
 
 /// All items sorted by name.
 final itemsProvider = StreamProvider<List<ShopItem>>(

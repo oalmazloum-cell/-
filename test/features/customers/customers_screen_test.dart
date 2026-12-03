@@ -87,11 +87,17 @@ void main() {
 
     await tester.tap(find.text('خالد'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('تعديل'));
+    await tester.pumpAndSettle();
     expect(find.text('تعديل الزبون'), findsOneWidget);
     await tester.enterText(_field('الاسم'), 'خالد حمدان');
     await tester.tap(find.text('حفظ'));
     await tester.pumpAndSettle();
 
+    // Back on the customer screen, the title shows the new name.
+    expect(find.text('خالد حمدان'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
     expect(find.text('خالد حمدان'), findsOneWidget);
     expect(find.text('خالد'), findsNothing);
   });

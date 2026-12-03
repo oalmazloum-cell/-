@@ -1,3 +1,4 @@
+import '../../transactions/domain/account_totals.dart';
 import '../domain/customer.dart';
 import '../domain/customer_input.dart';
 
@@ -18,4 +19,7 @@ abstract interface class CustomerRepository {
 
   /// Updates the editable fields (name, nickname, phone).
   Future<Customer> update(String id, CustomerInput input);
+
+  /// Stores the totals recomputed from the customer's transactions.
+  Future<Customer> setTotals(String id, AccountTotals totals);
 }

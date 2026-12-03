@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/customers/presentation/customer_detail_screen.dart';
 import '../../features/customers/presentation/customers_screen.dart';
 import '../../features/debts/presentation/new_debt_screen.dart';
 import '../../features/items/presentation/items_screen.dart';
@@ -16,12 +17,19 @@ abstract final class AppRoutes {
   static const voice = '/voice';
   static const notifications = '/notifications';
 
+  /// Argument: the customer id (String).
+  static const customerDetail = '/customers/detail';
+
   static final Map<String, WidgetBuilder> table = {
-    newDebt: (_) => const NewDebtScreen(),
-    payment: (_) => const PaymentScreen(),
+    newDebt: (c) => NewDebtScreen(initialCustomerId: _argument(c)),
+    payment: (c) => PaymentScreen(initialCustomerId: _argument(c)),
+    customerDetail: (c) => CustomerDetailScreen(customerId: _argument(c)!),
     customers: (_) => const CustomersScreen(),
     items: (_) => const ItemsScreen(),
     voice: (_) => const VoiceScreen(),
     notifications: (_) => const NotificationsScreen(),
   };
+
+  static String? _argument(BuildContext context) =>
+      ModalRoute.of(context)?.settings.arguments as String?;
 }

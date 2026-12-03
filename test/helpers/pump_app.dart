@@ -7,6 +7,9 @@ import 'package:hisabi/features/customers/data/in_memory_customer_repository.dar
 import 'package:hisabi/features/items/application/item_providers.dart';
 import 'package:hisabi/features/items/data/in_memory_item_repository.dart';
 import 'package:hisabi/features/items/data/item_repository.dart';
+import 'package:hisabi/features/transactions/application/transaction_providers.dart';
+import 'package:hisabi/features/transactions/data/in_memory_transaction_repository.dart';
+import 'package:hisabi/features/transactions/data/transaction_repository.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Pumps the whole app on a phone-sized screen with empty repositories
@@ -15,6 +18,7 @@ Future<void> pumpApp(
   WidgetTester tester, {
   CustomerRepository? customers,
   ItemRepository? items,
+  TransactionRepository? transactions,
 }) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 3;
@@ -27,6 +31,9 @@ Future<void> pumpApp(
         ),
         itemRepositoryProvider.overrideWith(
           (ref) => items ?? InMemoryItemRepository(),
+        ),
+        transactionRepositoryProvider.overrideWith(
+          (ref) => transactions ?? InMemoryTransactionRepository(),
         ),
       ],
       child: const HisabiApp(),

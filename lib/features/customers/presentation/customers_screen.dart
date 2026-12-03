@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/navigation/app_routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/search_field.dart';
 import '../application/customer_providers.dart';
-import '../domain/customer.dart';
 import 'customer_form_screen.dart';
 import 'widgets/customer_tile.dart';
 
@@ -13,12 +13,10 @@ import 'widgets/customer_tile.dart';
 class CustomersScreen extends ConsumerWidget {
   const CustomersScreen({super.key});
 
-  void _openForm(BuildContext context, [Customer? customer]) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => CustomerFormScreen(customer: customer),
-      ),
-    );
+  void _openForm(BuildContext context) {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const CustomerFormScreen()));
   }
 
   @override
@@ -73,7 +71,10 @@ class CustomersScreen extends ConsumerWidget {
                   separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (_, i) => CustomerTile(
                     customer: list[i],
-                    onTap: () => _openForm(context, list[i]),
+                    onTap: () => Navigator.of(context).pushNamed(
+                      AppRoutes.customerDetail,
+                      arguments: list[i].id,
+                    ),
                   ),
                 );
               },

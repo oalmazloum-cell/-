@@ -1,22 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/data/demo_seed.dart';
 import '../data/customer_repository.dart';
 import '../data/in_memory_customer_repository.dart';
 import '../domain/customer.dart';
 import 'customer_search.dart';
 
 /// The active customer repository (in-memory until phase 4).
-final customerRepositoryProvider = Provider<CustomerRepository>((ref) {
-  final repo = InMemoryCustomerRepository();
-  seedDemoCustomers(repo);
-  return repo;
-});
+final customerRepositoryProvider = Provider<CustomerRepository>(
+  (ref) => InMemoryCustomerRepository(),
+);
 
 /// All customers, most recently updated first.
 final customersProvider = StreamProvider<List<Customer>>(
   (ref) => ref.watch(customerRepositoryProvider).watchAll().map(sortByRecent),
 );
+
+/// One customer by id (null if not found), kept up to date.
+final customerByIdProvider = Provider.autoDispose
+    .family<AsyncValue<Customer?>, String>(
+      (ref, id) => ref
+          .watch(customersProvider)
+          .whenData((list) => list.where((c) => c.id == id).firstOrNull),
+    );
 
 /// Current text in the customers search box.
 class CustomerQueryNotifier extends Notifier<String> {
